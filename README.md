@@ -12,6 +12,160 @@ The goal is to demonstrate how manufacturing data can support maintenance planni
 
 **Data disclaimer:** This project uses synthetic manufacturing data. It does not contain actual Airbus, HII, Navy, or other commercial or government production records.
 
+---
+
+## Lean Six Sigma Green Belt — DMAIC Capstone
+
+![Lean Six Sigma](https://img.shields.io/badge/Lean%20Six%20Sigma-Green%20Belt-green)
+![DMAIC](https://img.shields.io/badge/DMAIC-5%20Phases%20Documented-blue)
+![Analysis](https://img.shields.io/badge/Baseline%20Analysis-Completed-green)
+![Implementation](https://img.shields.io/badge/Implementation-Proposed-yellow)
+
+### Reducing Unplanned Equipment Downtime in Aerospace Automated Manufacturing Cells
+
+This repository includes a comprehensive Lean Six Sigma Green Belt capstone extending the original manufacturing analytics project through the application of the Define, Measure, Analyze, Improve, and Control (DMAIC) methodology.
+
+The capstone integrates manufacturing analytics, statistical modeling, equipment reliability, mechanical and electrical maintenance principles, maintenance planning, and structured continuous improvement.
+
+### Capstone Documentation
+
+| Document | Description |
+|---|---|
+| [Complete DMAIC Capstone](Lean-Six-Sigma-DMAIC/README.md) | Main project overview and complete documentation navigation |
+| [Executive Summary](Lean-Six-Sigma-DMAIC/Reports/Executive_Summary.md) | Management-level findings and engineering recommendations |
+| [Final Project Report](Lean-Six-Sigma-DMAIC/Reports/Final_Project_Report.md) | Comprehensive technical engineering report |
+| [Lessons Learned](Lean-Six-Sigma-DMAIC/Reports/Lessons_Learned.md) | Professional reflection and technical competencies |
+| [Control Plan](Lean-Six-Sigma-DMAIC/05-Control/Control_Plan.md) | Proposed performance monitoring and maintenance sustainability framework |
+
+### DMAIC Methodology
+
+```mermaid
+flowchart LR
+    A[Define] --> B[Measure]
+    B --> C[Analyze]
+    C --> D[Improve]
+    D --> E[Control]
+    E -. Continuous Improvement .-> A
+```
+
+| Phase | Project Application | Documentation |
+|---|---|---|
+| Define | Project scope, objectives, stakeholder responsibilities, and project charters | [View Define](Lean-Six-Sigma-DMAIC/01-Define/README.md) |
+| Measure | Data validation, baseline performance, and process mapping | [View Measure](Lean-Six-Sigma-DMAIC/02-Measure/README.md) |
+| Analyze | Statistical analysis, reliability assessment, and candidate root cause investigation | [View Analyze](Lean-Six-Sigma-DMAIC/03-Analyze/README.md) |
+| Improve | Weighted evaluation of six maintenance improvement alternatives | [View Improve](Lean-Six-Sigma-DMAIC/04-Improve/README.md) |
+| Control | Performance monitoring, maintenance compliance, and corrective action planning | [View Control](Lean-Six-Sigma-DMAIC/05-Control/README.md) |
+
+### Key Capstone Findings
+
+| Analytical Indicator | Result |
+|---|---:|
+| Manufacturing observations analyzed | 3,000 |
+| Manufacturing work centers | 49 |
+| Original dataset variables | 118 |
+| Overall dataset completeness | 99.34% |
+| Total unplanned downtime | 190,980.66 min |
+| Average unplanned downtime | 63.66 min |
+| Aggregate production achievement | 65.25% |
+| Aggregate good-unit rate | 99.7277% |
+| Mechanical and electrical share of categorized downtime | 68.39% |
+| Adjusted failure-associated downtime | +67.80 min |
+| Downtime and reported MTBF Spearman correlation | -0.8215 |
+| Planned maintenance group average downtime difference | 26.76% lower |
+| Planned maintenance group average reported MTBF difference | 30.18% higher |
+| Downtime reconciliation compliance | 86.97% |
+
+The adjusted failure-associated downtime estimate accounts for work-center differences using cluster-robust statistical inference.
+
+Maintenance group comparisons are descriptive and do not establish causation.
+
+Production achievement is not equivalent to overall equipment effectiveness (OEE).
+
+### Statistical and Engineering Methods
+
+- Descriptive statistical analysis.
+- Distribution and outlier analysis.
+- Pareto analysis.
+- Levene variance testing.
+- Welch's independent-samples t-test.
+- Mann-Whitney U test.
+- Ordinary least squares regression.
+- Work-center-adjusted regression.
+- Cluster-robust statistical inference.
+- Pearson and Spearman correlation analysis.
+- Maintenance performance analysis.
+- Equipment condition assessment.
+- Ishikawa cause-and-effect analysis.
+- Five Whys methodology.
+- Weighted decision matrix.
+- Statistical process control planning.
+
+### Selected Maintenance Improvement Strategy
+
+A standardized condition-based preventive maintenance program was selected following weighted evaluation of six improvement alternatives.
+
+| Rank | Improvement Alternative | Weighted Score |
+|---:|---|---:|
+| 1 | Condition-based preventive maintenance | 4.55 |
+| 2 | Standardized troubleshooting | 4.45 |
+| 3 | Mechanical and electrical inspections | 4.40 |
+| 4 | Improved downtime reporting | 4.00 |
+| 5 | Operator inspection and training | 3.70 |
+| 6 | Critical spare parts optimization | 3.30 |
+
+The selected strategy incorporates equipment criticality assessments, mechanical and electrical inspections, condition monitoring, standardized troubleshooting, preventive maintenance scheduling, and reliability performance monitoring.
+
+The weighted scores represent preliminary engineering judgments rather than measured implementation effectiveness.
+
+### Proposed Performance Improvement Targets
+
+| Performance Indicator | Baseline | Proposed Target |
+|---|---:|---:|
+| Average unplanned downtime | 63.6602 min | <= 50.9282 min |
+| Production achievement | 65.2513% | >= 80.00% |
+| Good-unit rate | 99.7277% | >= 99.73% |
+| Average reported MTTR | 17.3336 min | <= 15.60 min |
+| Average reported MTBF | 198.6275 min | >= 218.49 min |
+| Failure-flagged record proportion | 38.47% | <= 30.77% |
+| Downtime reconciliation | 86.97% | >= 99.00% |
+
+The proposed 20% downtime reduction corresponds to approximately 636.60 hours of summed downtime under comparable operating exposure.
+
+This represents a proposed improvement target rather than achieved operational savings.
+
+### Professional Competencies Demonstrated
+
+| Competency | Project Application |
+|---|---|
+| Lean Six Sigma | Complete DMAIC documentation |
+| Manufacturing analytics | Production and downtime performance evaluation |
+| Equipment reliability | Reported MTTR, MTBF, and equipment condition analysis |
+| Maintenance planning | Condition-based preventive maintenance strategy |
+| Mechanical and electrical maintenance | Proposed inspection and troubleshooting requirements |
+| Statistical modeling | Hypothesis testing, regression, and correlation |
+| Root cause analysis | Ishikawa and Five Whys methodology |
+| Data quality management | Data validation and downtime reconciliation |
+| Engineering decision-making | Weighted improvement prioritization |
+| Project management | Scope, objectives, responsibilities, and milestones |
+| Continuous improvement | Performance monitoring and corrective action planning |
+| Technical documentation | Structured engineering reports and analytical methods |
+
+### Project Status and Limitations
+
+The analytical and DMAIC documentation portions of the capstone are complete.
+
+The project uses synthetic manufacturing data and simulated project roles.
+
+The proposed maintenance improvement strategy has not been implemented in an actual manufacturing environment.
+
+No post-improvement measurements, verified operational savings, established statistical control limits, or verified financial benefits are claimed.
+
+Future authorized implementation and comparable post-improvement measurements are required to validate operational effectiveness.
+
+**[Explore the Complete Lean Six Sigma DMAIC Capstone](Lean-Six-Sigma-DMAIC/README.md)**
+
+---
+
 ## Business Problem
 
 Automated manufacturing operations depend on equipment availability, production throughput, quality control, and effective maintenance planning.
