@@ -11,7 +11,7 @@
 | Manufacturing observations | 3,000 |
 | Manufacturing work centers | 49 |
 | Selected improvement | Standardized condition-based preventive maintenance |
-| Document revision | 1.0 |
+| Document revision | 1.1 |
 | Implementation status | Proposed — Not Implemented |
 
 ## 2. Purpose
@@ -44,6 +44,7 @@ The Control Plan defines measurable performance targets, monitoring frequencies,
 | Average reported MTTR | 17.3336 min | <= 15.60 min |
 | Average reported MTBF | 198.6275 min | >= 218.49 min |
 | Failure-flagged record proportion | 38.47% | <= 30.77% |
+| Downtime reconciliation compliance | 98.60% | >= 99.00% |
 
 Total downtime comparisons require comparable operating exposure.
 
@@ -73,7 +74,7 @@ Formal project success must be evaluated using comparable baseline and post-impr
 | C09 | Mechanical inspection completion | Completed scheduled mechanical inspections divided by inspections due | 100% | Per approved schedule | Mechanical SME |
 | C10 | Electrical inspection completion | Completed scheduled electrical inspections divided by inspections due | 100% | Per approved schedule | Electrical/Controls SME |
 | C11 | Critical deficiency resolution | Critical deficiencies resolved before authorized return to service divided by applicable deficiencies | 100% | Per occurrence | Process Owner |
-| C12 | Downtime reconciliation | Records within approved reconciliation tolerance divided by reviewed records | >= 99% | Daily | Green Belt Project Leader |
+| C12 | Downtime reconciliation | Records within the inclusive 0.1-minute tolerance after rounding reconciliation differences to eight decimal places, divided by reviewed records | >= 99% | Daily | Green Belt Project Leader |
 | C13 | Maintenance documentation | Complete required maintenance records divided by records requiring documentation | 100% | Weekly | Green Belt Project Leader |
 
 When a measurement denominator is zero, the corresponding indicator should be reported as not applicable rather than automatically assigned a value of 100%.
@@ -166,13 +167,49 @@ Reconciliation Compliance (%) = Records Within Approved Tolerance / Reviewed Rec
 
 Proposed target: At least 99%
 
-The baseline analysis applied an absolute reconciliation tolerance of 0.1 minute.
+#### Standardized Measurement Method
 
-Under this analytical tolerance, 2,609 of 3,000 records reconciled successfully.
+1. Calculate total categorized downtime for each manufacturing record.
+2. Subtract categorized downtime from reported unplanned downtime.
+3. Round the reconciliation difference to eight decimal places.
+4. Apply an inclusive absolute reconciliation tolerance of 0.1 minute.
+5. Classify records as within tolerance, undercategorized, or overcategorized.
+6. Calculate reconciliation compliance using all eligible reviewed records.
+7. Investigate remaining discrepancies and correct verified reporting errors.
 
-Baseline reconciliation compliance: 86.97%
+#### Precision-Corrected Baseline
 
-The tolerance must be reviewed and approved before operational implementation.
+| Measurement | Result |
+|---|---:|
+| Total reviewed records | 3,000 |
+| Records within tolerance | 2,958 |
+| Records outside tolerance | 42 |
+| Undercategorized records | 38 |
+| Overcategorized records | 4 |
+| Reconciliation compliance | 98.60% |
+| Proposed compliance target | 99.00% |
+| Remaining compliance gap | 0.40 percentage points |
+| Required compliant records at comparable sample size | 2,970 |
+| Additional compliant records required | 12 |
+| Net downtime discrepancy | 5,728.9634 min |
+
+#### Measurement Validation
+
+The analytical reproducibility audit identified floating-point representation errors at the original reconciliation tolerance boundary.
+
+The corrected rounded-difference methodology and an epsilon-adjusted comparison produced identical record classifications.
+
+All 14 corrected reconciliation validation checks passed.
+
+The original reconciliation compliance of 86.97% was superseded by the corrected baseline of 98.60%.
+
+The total net downtime discrepancy remains unchanged.
+
+The corrected baseline represents improved analytical accuracy rather than an operational performance improvement.
+
+The reconciliation tolerance and measurement methodology must be reviewed and approved before operational implementation.
+
+The number of additional compliant records required depends on the size of the future evaluation sample.
 
 ## 8. Statistical Process Control Plan
 
@@ -499,7 +536,7 @@ control_metrics = pd.DataFrame([
     },
     {
         "Metric": "Downtime reconciliation",
-        "Baseline": 2609 / 3000 * 100,
+        "Baseline": 2958 / 3000 * 100,
         "Target": 99.00,
         "Direction": "Higher",
         "Unit": "percent"
@@ -554,6 +591,7 @@ print(
 ```
 
 The post-improvement fields intentionally remain unavailable because no actual maintenance improvement program has been implemented.
+The downtime reconciliation baseline uses the precision-corrected results established during the analytical reproducibility audit. The baseline compliance of 98.60% remains below the proposed 99.00% target. This monitoring example uses previously validated baseline measurements rather than recalculating reconciliation classifications from the source dataset.
 
 ## 18. Post-Improvement Verification Checklist
 
@@ -572,6 +610,9 @@ The post-improvement fields intentionally remain unavailable because no actual m
 - [ ] Process stability evaluated.
 - [ ] Preventive maintenance compliance verified.
 - [ ] Inspection compliance verified.
+- [ ] Precision-corrected downtime reconciliation methodology consistently applied.
+- [ ] Downtime reconciliation compliance of at least 99% demonstrated.
+- [ ] Remaining downtime classification discrepancies investigated and documented.
 - [ ] Maintenance documentation verified.
 - [ ] Corrective action effectiveness verified.
 - [ ] Implementation costs and benefits documented.
@@ -597,6 +638,11 @@ Revisions should be documented and approved before operational use.
 | Revision | Description | Status |
 |---|---|---|
 | 1.0 | Initial proposed Control Plan | Academic capstone documentation |
+| 1.1 | Corrected reconciliation baseline to 98.60%, standardized numerical precision requirements, and updated monitoring and verification procedures | Analytical methodology validated; operational implementation pending |
+
+Revision 1.1 preserves the original operational performance targets and proposed maintenance improvement strategy.
+
+The corrected reconciliation methodology improves measurement accuracy without establishing achieved operational improvements.
 
 ## 20. Project Limitations
 
