@@ -35,7 +35,8 @@ The proposed project objective is to reduce unplanned equipment downtime by 20% 
 | Downtime and production Spearman correlation | -0.6232 |
 | Planned maintenance group average downtime | 26.76% lower |
 | Planned maintenance group average MTBF | 30.18% higher |
-| Records outside downtime reconciliation tolerance | 391 |
+| Records outside downtime reconciliation tolerance | 42 |
+| Precision-corrected reconciliation compliance | 98.60% |
 
 These findings provide statistical and descriptive evidence for investigating equipment reliability and maintenance practices.
 
@@ -154,6 +155,7 @@ Potential contributors:
 - Incomplete downtime category reconciliation.
 - Potential equipment condition scoring variability.
 - Maintenance documentation limitations.
+- Numerical precision limitations in analytical calculations.
 
 Supporting evidence:
 
@@ -163,13 +165,32 @@ Supporting evidence:
 | Categorized downtime | 185,251.7000 min |
 | Net reconciliation discrepancy | 5,728.9634 min |
 | Net discrepancy percentage | 2.9998% |
-| Records outside tolerance | 391 |
+| Reconciliation tolerance | 0.1 min, inclusive |
+| Records within tolerance | 2,958 |
+| Records outside tolerance | 42 |
+| Undercategorized records | 38 |
+| Overcategorized records | 4 |
+| Reconciliation compliance | 98.60% |
+
+#### Numerical Precision Investigation
+
+The analytical reproducibility audit identified floating-point representation errors at the 0.1-minute tolerance boundary.
+
+Rounding record-level reconciliation differences to eight decimal places before classification corrected the numerical precision issue.
+
+An epsilon-adjusted comparison independently produced identical corrected classifications.
+
+The corrected methodology passed all 14 reconciliation validation checks.
 
 Evidence classification:
 
-Downtime reconciliation discrepancies are directly supported by the dataset.
+Downtime reconciliation discrepancies remain directly supported by the dataset.
 
-The underlying reasons for these discrepancies require additional investigation.
+Although the corrected reconciliation compliance is 98.60%, the total net discrepancy remains unchanged at 5,728.9634 minutes.
+
+The underlying reasons for the remaining discrepancies require additional investigation.
+
+The numerical correction represents an improvement in analytical accuracy rather than an improvement in operational performance.
 
 ### 5.4 Manpower
 
@@ -260,7 +281,8 @@ The sequence is an investigation framework rather than a verified causal chain.
 | Longer repair times | Downtime and MTTR correlation of 0.6598 | Descriptive statistical association |
 | Preventive maintenance scheduling deficiencies | Planned maintenance group comparisons | Potential cause requiring validation |
 | Equipment degradation | Condition score group comparisons | Potential cause requiring validation |
-| Downtime reporting inconsistencies | 391 records outside reconciliation tolerance | Observed measurement discrepancy |
+| Downtime reporting inconsistencies | 42 records outside corrected reconciliation tolerance | Observed measurement discrepancy |
+| Numerical precision limitations | Floating-point boundary effects identified during reproducibility audit | Confirmed analytical issue; corrected methodology validated |
 | Technical training deficiencies | Limited operator-related indicators | Unverified |
 | Spare parts shortages | Material and tooling downtime categories | Unverified |
 | Environmental effects | Engineering considerations | Unverified |
@@ -326,8 +348,23 @@ The strongest findings include:
 - Reported MTBF exhibited a Spearman correlation of -0.8215 with downtime.
 - Planned maintenance flagged records exhibited 26.76% lower average downtime.
 - Higher equipment condition score groups exhibited more favorable descriptive reliability performance.
-- Downtime classification discrepancies affected 391 manufacturing records.
+- Precision-corrected downtime reconciliation identified 42 manufacturing records outside the inclusive 0.1-minute tolerance.
+- Corrected reconciliation compliance was 98.60%, with an unchanged net downtime discrepancy of 5,728.9634 minutes.
+- The reproducibility audit confirmed floating-point boundary effects and validated a corrected analytical methodology.
 
 These findings provide an analytical foundation for evaluating condition-based preventive maintenance and supporting reliability improvement alternatives.
 
 The project will proceed to the Improve phase to evaluate proposed solutions, prioritize interventions, and establish an implementation framework.
+
+---
+
+## 13. Revision History
+
+| Revision | Description |
+|---|---|
+| 1.0 | Initial structured root cause analysis using statistical evidence, Ishikawa methodology, and Five Whys. |
+| 1.1 | Updated measurement evidence using precision-corrected reconciliation results and documented the confirmed numerical precision issue. |
+
+Revision 1.1 preserves the original statistical associations, primary engineering findings, and proposed maintenance improvement direction.
+
+The revision improves analytical accuracy without claiming verified physical root causes or operational performance improvements.
