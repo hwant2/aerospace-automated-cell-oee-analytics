@@ -73,7 +73,8 @@ flowchart LR
 | Downtime and reported MTBF Spearman correlation | -0.8215 |
 | Planned maintenance group average downtime difference | 26.76% lower |
 | Planned maintenance group average reported MTBF difference | 30.18% higher |
-| Downtime reconciliation compliance | 86.97% |
+| Downtime reconciliation compliance | 98.60% |
+| Records outside reconciliation tolerance | 42 |
 
 The adjusted failure-associated downtime estimate accounts for work-center differences using cluster-robust statistical inference.
 
@@ -127,7 +128,7 @@ The weighted scores represent preliminary engineering judgments rather than meas
 | Average reported MTTR | 17.3336 min | <= 15.60 min |
 | Average reported MTBF | 198.6275 min | >= 218.49 min |
 | Failure-flagged record proportion | 38.47% | <= 30.77% |
-| Downtime reconciliation | 86.97% | >= 99.00% |
+| Downtime reconciliation | 98.60% | >= 99.00% |
 
 The proposed 20% downtime reduction corresponds to approximately 636.60 hours of summed downtime under comparable operating exposure.
 
@@ -145,6 +146,9 @@ This represents a proposed improvement target rather than achieved operational s
 | Statistical modeling | Hypothesis testing, regression, and correlation |
 | Root cause analysis | Ishikawa and Five Whys methodology |
 | Data quality management | Data validation and downtime reconciliation |
+| Analytical reproducibility | Independent statistical reproduction and validation |
+| Numerical quality assurance | Floating-point precision investigation and tolerance correction |
+| Technical revision management | Documented analytical corrections and cross-document consistency |
 | Engineering decision-making | Weighted improvement prioritization |
 | Project management | Scope, objectives, responsibilities, and milestones |
 | Continuous improvement | Performance monitoring and corrective action planning |
