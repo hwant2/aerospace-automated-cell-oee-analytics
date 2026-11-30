@@ -32,11 +32,25 @@ The objective is to establish a technically feasible and sustainable maintenance
 | Downtime and MTTR Spearman correlation | 0.6598 |
 | Planned maintenance group average downtime | 26.76% lower |
 | Planned maintenance group average MTBF | 30.18% higher |
-| Records outside downtime reconciliation tolerance | 391 |
+| Records outside downtime reconciliation tolerance | 42 |
+| Corrected downtime reconciliation compliance | 98.60% |
+| Net downtime reconciliation discrepancy | 5,728.9634 min |
 
 These findings support further evaluation of equipment reliability and maintenance improvement alternatives.
 
 Statistical associations do not independently establish causal relationships or guaranteed improvement outcomes.
+
+The analytical reproducibility audit identified floating-point representation errors affecting downtime reconciliation classifications.
+
+The corrected methodology established a reconciliation compliance baseline of 98.60%, with 42 records outside the inclusive 0.1-minute tolerance.
+
+Although the corrected classification reduced the number of records outside tolerance, the net downtime discrepancy remains unchanged at 5,728.9634 minutes.
+
+The original preliminary weighted decision scores were retained. Future implementation planning should reassess the downtime reporting improvement alternative using the corrected measurement evidence.
+
+The numerical correction represents improved analytical accuracy rather than an actual operational performance improvement.
+
+
 
 ## 4. Proposed Improvement Alternatives
 
@@ -137,6 +151,7 @@ All proposed maintenance activities would require applicable manufacturer proced
 | Average reported MTTR | 17.3336 min | <= 15.60 min |
 | Average reported MTBF | 198.6275 min | >= 218.49 min |
 | Failure-flagged record proportion | 38.47% | <= 30.77% |
+| Downtime reconciliation compliance | 98.60% | >= 99.00% |
 
 The total downtime target assumes comparable production and operating exposure.
 
