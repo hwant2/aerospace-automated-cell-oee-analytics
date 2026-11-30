@@ -213,8 +213,8 @@ Unequal group sizes and potential confounding require cautious interpretation.
 | Reported downtime | 190,980.6634 min |
 | Categorized downtime | 185,251.7000 min |
 | Net discrepancy | 5,728.9634 min |
-| Records outside reconciliation tolerance | 391 |
-| Baseline reconciliation compliance | 86.97% |
+| Records outside reconciliation tolerance | 42 |
+| Baseline reconciliation compliance | 98.60% |
 
 Reported downtime was retained as the primary performance indicator.
 
@@ -266,7 +266,7 @@ All proposed maintenance activities require applicable manufacturer procedures, 
 | Average reported MTTR | 17.3336 min | <= 15.60 min |
 | Average reported MTBF | 198.6275 min | >= 218.49 min |
 | Failure-flagged proportion | 38.47% | <= 30.77% |
-| Downtime reconciliation | 86.97% | >= 99.00% |
+| Downtime reconciliation | 98.60% | >= 99.00% |
 
 The proposed 20% reduction corresponds to approximately 38,196.13 minutes or 636.60 hours of downtime under comparable operating exposure.
 
