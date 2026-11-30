@@ -1,0 +1,17 @@
+# Lean Six Sigma DMAIC - Analytical Reproducibility
+# Author: Harold Wanton
+#
+# Observed Google Colab validation environment:
+# Python 3.13.18
+# CPython / Linux / x86_64
+#
+# These versions reflect the observed execution environment.
+# Availability and installation compatibility in a separate
+# environment have not been independently verified.
+
+pandas==2.2.3
+numpy==2.4.6
+scipy==1.16.3
+statsmodels==0.15.0
+matplotlib==3.10.0
+seaborn==0.13.2
