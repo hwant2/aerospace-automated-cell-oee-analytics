@@ -237,7 +237,7 @@ supported at the work-center level.
 | Mean difference 95% CI lower bound | 64.5732 min |
 | Mean difference 95% CI upper bound | 71.1291 min |
 
-The supplementary baseline hypothesis was rejected at
+The supplementary baseline null hypothesis was rejected at
 the 0.05 significance level.
 
 These results establish statistical association within
