@@ -35,6 +35,39 @@ The completed analytical work establishes a framework for future authorized impl
 | [Final Project Report](Reports/Final_Project_Report.md) | Comprehensive technical report covering all five DMAIC phases |
 | [Lessons Learned](Reports/Lessons_Learned.md) | Professional reflection, technical competencies, and future development opportunities |
 
+### 2.1 Analytical Reproducibility and Validation
+
+The analytical findings were independently recalculated
+in a separate Google Colab validation notebook.
+
+| Validation Indicator | Result |
+|---|---:|
+| Analytical stages completed | 10/10 |
+| Automated validation checks executed | 694 |
+| Successful checks | 689 |
+| Historical superseded checks | 5 |
+| Unresolved numerical failures | 0 |
+| Historical cumulative validation rate | 99.28% |
+| Corrected downtime reconciliation compliance | 98.60% |
+
+| Reproducibility Resource | Description |
+|---|---|
+| [Analytical Reproducibility Report](REPRODUCIBILITY.md) | Comprehensive validation results, numerical precision corrections, software environment, and methodological limitations |
+| [Reproducibility Notebook](DMAIC_Reproducibility_Validation.ipynb) | Executed Python calculations, statistical analyses, validation checks, and visualizations |
+| [Python Dependencies](requirements.txt) | Exact package versions observed during analytical validation |
+
+The five historical reconciliation failures were
+superseded following a documented numerical precision
+correction.
+
+All 14 corrected reconciliation validation checks passed.
+
+No unresolved numerical validation failures remain.
+
+The audit establishes computational reproducibility
+within the observed execution environment rather than
+verified operational improvement effectiveness.
+
 ## 3. Project at a Glance
 
 | Project Attribute | Result |
@@ -331,6 +364,9 @@ Statistical control limits must be developed using appropriate chronological mea
 Lean-Six-Sigma-DMAIC/
 │
 ├── README.md
+├── REPRODUCIBILITY.md
+├── requirements.txt
+├── DMAIC_Reproducibility_Validation.ipynb
 │
 ├── 01-Define/
 │   ├── README.md
@@ -445,6 +481,12 @@ The analytical framework supports potential applications in:
 - [x] Executive Summary.
 - [x] Final Project Report.
 - [x] Lessons Learned.
+- [x] Independent analytical reproducibility audit.
+- [x] Automated numerical validation checks.
+- [x] Numerical precision correction and verification.
+- [x] Analytical reproducibility report.
+- [x] Observed Python dependency documentation.
+- [x] Executed reproducibility validation notebook.
 
 ### Future Operational Validation
 
@@ -474,6 +516,10 @@ The analytical framework supports potential applications in:
 - No statistical control limits have been established.
 - No verified operational savings have been achieved.
 - No verified financial benefits have been calculated.
+- The exact original selection of 27 maintenance-related variables was not independently reconstructed.
+- Identical dependency installation in a separate environment remains unverified.
+- Minor numerical precision differences are documented in the analytical reproducibility report.
+- Five historical reconciliation validation failures were superseded by the corrected methodology.
 
 ## 20. Data Source
 
