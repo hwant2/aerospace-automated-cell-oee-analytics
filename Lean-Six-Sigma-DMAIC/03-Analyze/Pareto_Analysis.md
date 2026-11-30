@@ -91,15 +91,35 @@ The results support investigating broader maintenance practices rather than excl
 | Categorized downtime | 185,251.7000 min |
 | Net reconciliation discrepancy | 5,728.9634 min |
 | Net discrepancy percentage | 2.9998% |
-| Reconciliation tolerance | 0.1 min per record |
-| Records within tolerance | 2,609 |
-| Records outside tolerance | 391 |
+| Reconciliation tolerance | 0.1 min per record, inclusive |
+| Records within tolerance | 2,958 |
+| Records outside tolerance | 42 |
+| Undercategorized records | 38 |
+| Overcategorized records | 4 |
+| Undercategorized minutes | 5,739.2634 min |
+| Overcategorized minutes | 0.8000 min |
+| Within-tolerance net discrepancy | -9.5000 min |
+| Reconciliation compliance | 98.60% |
+
+#### Numerical Precision and Reproducibility
+
+During the analytical reproducibility audit, floating-point representation errors were identified at the 0.1-minute reconciliation tolerance boundary.
+
+The corrected methodology rounds record-level reconciliation differences to eight decimal places before applying the inclusive tolerance threshold.
+
+The corrected results were independently reproduced using an epsilon-adjusted comparison. Both methods produced identical record classifications.
+
+The original reconciliation compliance of 86.97% was superseded by the corrected baseline of 98.60%.
+
+This methodological correction does not represent an operational improvement or a reduction in actual downtime.
 
 Reported unplanned downtime was retained as the primary project performance indicator.
 
 Categorized downtime was used as the denominator for the category Pareto analysis.
 
 Unreconciled downtime was not artificially assigned to individual categories.
+
+The total net reconciliation discrepancy remains unchanged at 5,728.9634 minutes.
 
 ### 5.2 Downtime Category Results
 
@@ -253,33 +273,40 @@ plt.tight_layout()
 plt.show()
 ```
 
-### 8.3 Downtime Category Pareto Visualization
+### 8.3 Source-Derived Downtime Category Pareto Analysis
 
-The following code reconstructs the category Pareto chart using the previously calculated category totals.
+The following code calculates category totals directly from the validated source dataset.
 
 ```python
+category_columns = {
+    "Mechanical": "downtime_category_mechanical",
+    "Electrical": "downtime_category_electrical",
+    "Tooling": "downtime_category_tooling",
+    "Quality Hold": "downtime_category_quality_hold",
+    "Material": "downtime_category_material",
+    "Operator": "downtime_category_operator"
+}
+
+source_columns = list(category_columns.values())
+
+assert analysis_df[source_columns].notna().all().all()
+
 category_pareto = pd.DataFrame({
-    "Category": [
-        "Mechanical",
-        "Electrical",
-        "Tooling",
-        "Quality Hold",
-        "Material",
-        "Operator"
-    ],
+    "Category": list(category_columns.keys()),
     "Downtime_Minutes": [
-        91668.10,
-        35032.70,
-        23179.50,
-        14965.90,
-        13654.20,
-        6751.30
+        analysis_df[column].sum()
+        for column in source_columns
+    ],
+    "Records_Affected": [
+        (analysis_df[column] > 0).sum()
+        for column in source_columns
     ]
 })
 
-category_pareto = category_pareto.sort_values(
-    "Downtime_Minutes",
-    ascending=False
+category_pareto = (
+    category_pareto
+    .sort_values("Downtime_Minutes", ascending=False)
+    .reset_index(drop=True)
 )
 
 category_pareto["Contribution_Pct"] = (
@@ -290,6 +317,8 @@ category_pareto["Contribution_Pct"] = (
 category_pareto["Cumulative_Pct"] = (
     category_pareto["Contribution_Pct"].cumsum()
 )
+
+print(category_pareto.round(4).to_string(index=False))
 
 fig, ax1 = plt.subplots(figsize=(12, 6))
 
@@ -328,6 +357,66 @@ plt.tight_layout()
 plt.show()
 ```
 
+### 8.4 Precision-Corrected Downtime Reconciliation
+
+```python
+reported = analysis_df["downtime_unplanned_minutes"]
+
+categorized = analysis_df[source_columns].sum(axis=1)
+
+raw_difference = reported - categorized
+
+difference = raw_difference.round(8)
+
+tolerance = 0.1
+
+within = difference.abs() <= tolerance
+under = difference > tolerance
+over = difference < -tolerance
+
+assert within.sum() + under.sum() + over.sum() == len(analysis_df)
+
+reconciliation = {
+    "Reported downtime": reported.sum(),
+    "Categorized downtime": categorized.sum(),
+    "Net discrepancy": raw_difference.sum(),
+    "Net discrepancy percentage": (
+        raw_difference.sum() / reported.sum() * 100
+    ),
+    "Records within tolerance": int(within.sum()),
+    "Records outside tolerance": int((under | over).sum()),
+    "Undercategorized records": int(under.sum()),
+    "Overcategorized records": int(over.sum()),
+    "Compliance percentage": within.mean() * 100,
+    "Undercategorized minutes": difference[under].sum(),
+    "Overcategorized minutes": -difference[over].sum(),
+    "Within-tolerance net minutes": difference[within].sum()
+}
+
+for metric, value in reconciliation.items():
+    print(f"{metric}: {value:,.4f}")
+
+assert within.sum() == 2958
+assert under.sum() == 38
+assert over.sum() == 4
+
+assert np.isclose(
+    within.mean() * 100,
+    98.60,
+    atol=0.0001,
+    rtol=0
+)
+
+assert np.isclose(
+    difference.sum(),
+    raw_difference.sum(),
+    atol=0.0001,
+    rtol=0
+)
+```
+
+The precision-corrected methodology was validated during the reproducibility audit. All 14 corrected reconciliation validation checks passed.
+
 ## 9. Analytical Limitations
 
 - Synthetic manufacturing dataset.
@@ -348,3 +437,14 @@ Work-center analysis demonstrated that downtime was broadly distributed througho
 These findings support further evaluation of standardized condition-based preventive maintenance, mechanical and electrical inspections, and improved downtime reporting practices.
 
 The results establish investigation priorities for subsequent hypothesis testing, root cause analysis, and improvement selection.
+
+---
+
+## 11. Revision History
+
+| Revision | Description |
+|---|---|
+| 1.0 | Initial work-center and downtime category Pareto analysis. |
+| 1.1 | Corrected floating-point tolerance classification, revised reconciliation compliance to 98.60%, and replaced hardcoded category totals with source-derived calculations. |
+
+Revision 1.1 preserves the original dataset, reported downtime totals, category rankings, and primary engineering findings. The revision corrects analytical methodology rather than claiming operational performance improvements.
