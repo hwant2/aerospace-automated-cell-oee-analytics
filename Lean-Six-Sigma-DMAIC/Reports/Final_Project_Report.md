@@ -5,7 +5,7 @@
 **Author:** Harold Wanton  
 **Methodology:** Lean Six Sigma Green Belt — DMAIC  
 **Project Classification:** Manufacturing Analytics and Equipment Reliability  
-**Document Revision:** 1.0  
+**Document Revision:** 1.1  
 **Analytical Status:** Completed  
 **Implementation Status:** Proposed — Not Implemented  
 
@@ -24,6 +24,8 @@ Records containing an affirmative planned maintenance flag exhibited 26.76% lowe
 A standardized condition-based preventive maintenance program was selected through weighted evaluation of six improvement alternatives.
 
 A comprehensive Control Plan was developed to establish proposed performance targets, maintenance compliance requirements, corrective action procedures, and statistical process monitoring.
+
+A subsequent analytical reproducibility audit identified floating-point precision errors affecting downtime reconciliation classifications. The corrected methodology established a reconciliation compliance baseline of 98.60% and passed all 14 corrected reconciliation validation checks while preserving the original downtime totals and primary Pareto findings.
 
 The project demonstrates the application of manufacturing analytics and continuous improvement methodology without claiming verified operational implementation or realized financial benefits.
 
@@ -297,22 +299,64 @@ The three largest categories accounted for approximately 80.91% of categorized d
 
 ### 7.5 Downtime Reconciliation
 
-| Measurement Indicator | Result |
+| Measurement Indicator | Corrected Result |
 |---|---:|
 | Reported downtime | 190,980.6634 min |
 | Categorized downtime | 185,251.7000 min |
 | Net discrepancy | 5,728.9634 min |
 | Net discrepancy percentage | 2.9998% |
-| Records within tolerance | 2,609 |
-| Records outside tolerance | 391 |
-| Analytical tolerance | 0.1 min |
-| Reconciliation compliance | 86.97% |
+| Records within tolerance | 2,958 |
+| Records outside tolerance | 42 |
+| Undercategorized records | 38 |
+| Overcategorized records | 4 |
+| Undercategorized minutes | 5,739.2634 min |
+| Overcategorized minutes | 0.8000 min |
+| Within-tolerance net discrepancy | -9.5000 min |
+| Analytical tolerance | 0.1 min, inclusive |
+| Reconciliation compliance | 98.60% |
+
+#### Numerical Precision Investigation
+
+During the analytical reproducibility audit, floating-point representation errors were identified at the reconciliation tolerance boundary.
+
+Three calculation methods were evaluated.
+
+| Calculation Method | Within Tolerance | Outside Tolerance | Compliance |
+|---|---:|---:|---:|
+| Direct floating-point comparison | 2,605 | 395 | 86.8333% |
+| Epsilon-adjusted comparison | 2,958 | 42 | 98.6000% |
+| Rounded-difference comparison | 2,958 | 42 | 98.6000% |
+
+A total of 699 records were identified near the 0.1-minute tolerance boundary.
+
+The epsilon-adjusted methodology reclassified 353 records relative to the direct floating-point comparison.
+
+The exact original unadjusted classification of 2,609 compliant records was not reproduced. Differences in arithmetic order or computational environment remain possible explanations but were not independently verified.
+
+The corrected analytical methodology rounds record-level reconciliation differences to eight decimal places before applying the inclusive tolerance threshold.
+
+Both corrected calculation methods produced identical record classifications.
+
+#### Corrected Methodology Validation
+
+| Validation Indicator | Result |
+|---|---:|
+| Validation checks performed | 14 |
+| Validation checks passed | 14 |
+| Validation checks failed | 0 |
+| Overall validation | PASS |
+
+The original reconciliation compliance of 86.97% was superseded by the corrected baseline of 98.60%.
+
+The total net downtime discrepancy remains unchanged at 5,728.9634 minutes.
 
 Reported downtime was retained as the primary performance indicator.
 
 Categorized downtime was used as the denominator for category-level Pareto analysis.
 
 Unreconciled downtime was not artificially allocated to individual categories.
+
+The correction represents improved analytical accuracy and reproducibility rather than an actual operational performance improvement.
 
 ### 7.6 Hypothesis Testing
 
@@ -530,6 +574,10 @@ Safety and quality compliance remain mandatory regardless of the weighted score.
 
 Scores represent preliminary engineering judgments.
 
+The precision-corrected reconciliation findings were incorporated into the supporting measurement evidence for improved downtime reporting.
+
+The original preliminary weighted decision scores were retained. Future implementation planning should reassess the reporting improvement alternative using the corrected baseline, validated operational requirements, and actual implementation costs.
+
 The relatively small differences between the three highest-ranked alternatives warrant further review if implementation assumptions change.
 
 ### 8.4 Selected Improvement Strategy
@@ -575,6 +623,7 @@ No implementation activities were performed during this synthetic-data project.
 | Average reported MTTR | 17.3336 min | <= 15.60 min |
 | Average reported MTBF | 198.6275 min | >= 218.49 min |
 | Failure-flagged proportion | 38.47% | <= 30.77% |
+| Downtime reconciliation compliance | 98.60% | >= 99.00% |
 
 Under comparable operating exposure, the proposed 20% downtime reduction corresponds to approximately 38,196.13 minutes or 636.60 hours.
 
@@ -601,6 +650,14 @@ The proposed Control Plan establishes performance monitoring, maintenance accoun
 | Critical deficiency resolution before authorized return to service | 100% |
 | Downtime reconciliation compliance | >= 99% |
 | Maintenance documentation completion | 100% |
+
+The precision-corrected downtime reconciliation baseline is 98.60%, compared with the proposed compliance target of 99.00%.
+
+At a comparable evaluation size of 3,000 records, achieving the proposed target would require 2,970 compliant records, representing 12 additional compliant records relative to the corrected baseline.
+
+Future monitoring should consistently apply the validated rounded-difference methodology and the approved inclusive reconciliation tolerance.
+
+The proposed target does not represent an achieved operational improvement.
 
 ### 9.3 Statistical Process Monitoring
 
@@ -759,6 +816,33 @@ Some code examples require confirmation of original dataset column names before 
 
 The published code and reported outputs should be independently reviewed during the repository verification process.
 
+### 14.1 Analytical Reproducibility Audit
+
+A separate Google Colab notebook was established to reproduce the published analytical results directly from the source dataset.
+
+The reproducibility audit includes:
+
+- Dataset integrity verification.
+- Baseline performance indicator reproduction.
+- Descriptive statistical reproduction.
+- Distribution and outlier verification.
+- Work-center Pareto reproduction.
+- Source-derived downtime category Pareto reproduction.
+- Numerical precision investigation.
+- Corrected reconciliation methodology validation.
+
+The reconciliation investigation identified floating-point representation errors affecting classification at the 0.1-minute tolerance boundary.
+
+The corrected rounded-difference methodology was cross-validated against an epsilon-adjusted calculation.
+
+All 14 corrected reconciliation validation checks passed.
+
+Affected analytical documents, improvement planning documentation, and the proposed Control Plan require consistent application of the corrected results.
+
+Additional statistical reproducibility checks and repository-wide documentation verification remain in progress.
+
+The audit distinguishes verified analytical results, corrected numerical methodologies, preliminary engineering judgments, and proposed operational improvements.
+
 ## 15. Professional Competencies Demonstrated
 
 | Competency | Application |
@@ -773,7 +857,10 @@ The published code and reported outputs should be independently reviewed during 
 | Root cause analysis | Ishikawa and Five Whys methodology |
 | Project management | Scope, objectives, roles, and implementation planning |
 | Decision analysis | Weighted improvement selection |
-| Data quality management | Validation and downtime reconciliation |
+| Data quality management | Dataset validation, downtime reconciliation, and numerical precision correction |
+| Analytical reproducibility | Separate notebook reproduction and source-derived statistical verification |
+| Analytical quality assurance | Numerical discrepancy investigation, tolerance boundary validation, and classification integrity checks |
+| Technical revision management | Documented methodological corrections and cross-document consistency management |
 | Continuous improvement | Control planning and performance monitoring |
 | Technical documentation | Structured engineering reports and reproducible methods |
 
@@ -799,6 +886,16 @@ Future authorized implementation and comparable post-improvement measurements ar
 - [DMAIC Project Overview](../README.md)
 - [Original Aerospace Automated Manufacturing Cell Analytics Project](../../README.md)
 - [Dataset Source](https://huggingface.co/datasets/xpertsystems/mfg005-sample)
+## 18. Revision History
+
+| Revision | Description |
+|---|---|
+| 1.0 | Initial comprehensive Lean Six Sigma DMAIC final project report. |
+| 1.1 | Incorporated precision-corrected downtime reconciliation results, documented numerical root cause investigation, updated performance monitoring requirements, and expanded analytical reproducibility documentation. |
+
+Revision 1.1 preserves the original project objectives, primary statistical findings, proposed maintenance strategy, and operational performance targets.
+
+The revision documents improvements in analytical accuracy and technical documentation without claiming verified operational improvements or financial savings.
 
 ---
 
