@@ -36,6 +36,9 @@ The capstone integrates manufacturing analytics, statistical modeling, equipment
 | [Final Project Report](Lean-Six-Sigma-DMAIC/Reports/Final_Project_Report.md) | Comprehensive technical engineering report |
 | [Lessons Learned](Lean-Six-Sigma-DMAIC/Reports/Lessons_Learned.md) | Professional reflection and technical competencies |
 | [Control Plan](Lean-Six-Sigma-DMAIC/05-Control/Control_Plan.md) | Proposed performance monitoring and maintenance sustainability framework |
+| [Analytical Reproducibility Report](Lean-Six-Sigma-DMAIC/REPRODUCIBILITY.md) | Comprehensive numerical validation, precision corrections, and methodological limitations |
+| [Executed Validation Notebook](Lean-Six-Sigma-DMAIC/DMAIC_Reproducibility_Validation.ipynb) | Reproducible Python analysis and 694 automated validation checks |
+| [Python Dependencies](Lean-Six-Sigma-DMAIC/requirements.txt) | Observed analytical software environment and package versions |
 
 ### DMAIC Methodology
 
@@ -81,6 +84,42 @@ The adjusted failure-associated downtime estimate accounts for work-center diffe
 Maintenance group comparisons are descriptive and do not establish causation.
 
 Production achievement is not equivalent to overall equipment effectiveness (OEE).
+
+### Analytical Reproducibility and Numerical Quality Assurance
+
+A separate Google Colab validation notebook was developed
+to reproduce the principal manufacturing, statistical,
+maintenance, and reliability findings.
+
+| Validation Indicator | Result |
+|---|---:|
+| Analytical stages completed | 10/10 |
+| Automated validation checks executed | 694 |
+| Successful validation checks | 689 |
+| Historical superseded checks | 5 |
+| Unresolved numerical failures | 0 |
+| Historical cumulative validation rate | 99.28% |
+| Corrected downtime reconciliation compliance | 98.60% |
+
+The audit identified floating-point precision effects
+at the inclusive 0.1-minute downtime reconciliation
+tolerance boundary.
+
+The corrected methodology improved numerical classification
+accuracy without changing the reported total downtime
+or net reconciliation discrepancy.
+
+All 14 corrected reconciliation validation checks passed.
+
+Historical validation failures were retained to preserve
+analytical transparency and revision traceability.
+
+The completed audit demonstrates computational
+reproducibility within the observed execution environment.
+
+**[View the Analytical Reproducibility Report](Lean-Six-Sigma-DMAIC/REPRODUCIBILITY.md)**
+
+**[View the Executed Python Validation Notebook](Lean-Six-Sigma-DMAIC/DMAIC_Reproducibility_Validation.ipynb)**
 
 ### Statistical and Engineering Methods
 
@@ -157,6 +196,19 @@ This represents a proposed improvement target rather than achieved operational s
 ### Project Status and Limitations
 
 The analytical and DMAIC documentation portions of the capstone are complete.
+
+The analytical reproducibility audit is complete,
+with all ten analytical stages validated and no
+unresolved numerical failures.
+
+The exact original selection of 27 maintenance-related
+variables was not independently reconstructed.
+
+Identical dependency installation in a separate
+execution environment remains unverified.
+
+Historical numerical discrepancies and their corrections
+are documented in the analytical reproducibility report.
 
 The project uses synthetic manufacturing data and simulated project roles.
 
