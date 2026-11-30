@@ -4,7 +4,7 @@
 
 **Author:** Harold Wanton  
 **Methodology:** Lean Six Sigma Green Belt — DMAIC  
-**Document Revision:** 1.0  
+**Document Revision:** 1.1  
 
 ---
 
@@ -140,6 +140,49 @@ Although statistical analysis identified important downtime contributors and rel
 
 I learned that statistical findings should guide technical investigations rather than replace equipment inspections, maintenance histories, and engineering validation.
 
+### 4.7 Analytical Reproducibility and Numerical Precision
+
+During the analytical reproducibility audit, I identified discrepancies between the originally published downtime reconciliation classifications and independently reproduced results.
+
+Further investigation identified floating-point representation errors affecting comparisons at the 0.1-minute reconciliation tolerance boundary.
+
+I evaluated three calculation approaches:
+
+- Direct floating-point comparison.
+- Epsilon-adjusted comparison.
+- Rounded-difference comparison.
+
+Both corrected calculation methods produced identical record classifications.
+
+| Validation Indicator | Corrected Result |
+|---|---:|
+| Total manufacturing records | 3,000 |
+| Records within reconciliation tolerance | 2,958 |
+| Records outside reconciliation tolerance | 42 |
+| Corrected reconciliation compliance | 98.60% |
+| Net downtime discrepancy | 5,728.9634 min |
+| Corrected validation checks passed | 14 of 14 |
+
+The corrected methodology superseded the originally published reconciliation compliance of 86.97%.
+
+The exact original unadjusted classification was not reproduced, reinforcing the importance of documenting computational environments, calculation methods, and numerical precision requirements.
+
+This investigation strengthened my understanding of:
+
+- Floating-point numerical representation.
+- Numerical precision and tolerance boundaries.
+- Independent analytical reproduction.
+- Classification integrity verification.
+- Statistical and computational quality assurance.
+- Technical revision management.
+- Transparent documentation of analytical corrections.
+
+One of the most important lessons was recognizing that mathematically equivalent calculations can produce different computational classifications when numerical precision is not appropriately managed.
+
+The correction improved analytical accuracy without changing the original downtime totals, primary Pareto findings, or actual manufacturing performance.
+
+This experience reinforced the importance of independently validating analytical results before using them to support engineering and operational decisions.
+
 ## 5. Improve Phase Lessons Learned
 
 The Improve phase strengthened my understanding of structured engineering decision-making.
@@ -246,6 +289,9 @@ These principles complement my military leadership and industrial maintenance ex
 | Python programming | Data preparation and statistical analysis |
 | SQL | Supporting manufacturing performance analysis |
 | Data validation | Measurement integrity and completeness assessment |
+| Analytical reproducibility | Independent reproduction of published analytical results |
+| Numerical quality assurance | Floating-point precision investigation and tolerance validation |
+| Technical revision management | Documented analytical corrections and cross-document consistency management |
 | Statistical analysis | Hypothesis testing and descriptive statistics |
 | Regression modeling | Work-center-adjusted statistical analysis |
 | Reliability analysis | Reported MTTR, MTBF, and equipment condition |
@@ -265,6 +311,10 @@ These principles complement my military leadership and industrial maintenance ex
 | Grouped manufacturing observations | Consider clustering and observation dependence |
 | Statistical outliers | Investigate unusual values before removing observations |
 | Downtime reconciliation discrepancies | Validate measurement definitions and reporting consistency |
+| Floating-point representation errors | Standardize numerical precision before applying classification thresholds |
+| Analytical reproduction discrepancies | Investigate calculation differences and validate corrected methodologies |
+| Cross-document numerical consistency | Maintain consistent validated results and transparent revision histories |
+| Corrected analytical baselines | Distinguish measurement corrections from actual operational improvements |
 | Unequal maintenance group sizes | Interpret descriptive comparisons cautiously |
 | Potential confounding | Avoid unsupported causal conclusions |
 | Synthetic manufacturing data | Distinguish analytical findings from actual operational evidence |
@@ -341,6 +391,14 @@ No verified financial savings, operational cost avoidance, or post-implementatio
 
 Maintaining these distinctions is essential to responsible engineering analysis, professional credibility, and evidence-based decision-making.
 
+The analytical reproducibility audit further reinforced these principles.
+
+When numerical discrepancies were identified, the appropriate response was to investigate the calculation methodology, validate the corrected results, preserve the historical record, and update affected technical documentation.
+
+Correcting an analytical baseline does not establish an improvement in equipment reliability, maintenance effectiveness, or manufacturing performance.
+
+Transparent correction of analytical errors is an essential component of professional accountability and responsible data-driven decision-making.
+
 ## 13. Final Reflection
 
 Completing this Lean Six Sigma Green Belt capstone strengthened my ability to approach industrial maintenance and manufacturing challenges through structured, evidence-based problem-solving.
@@ -351,9 +409,26 @@ The most valuable lesson was understanding how technical maintenance knowledge a
 
 I also gained a greater appreciation for measurement integrity, statistical assumptions, multidisciplinary collaboration, and the importance of validating improvement outcomes before claiming operational success.
 
+The analytical reproducibility investigation also strengthened my ability to approach numerical discrepancies using the same structured problem-solving principles applied in equipment troubleshooting.
+
+Rather than accepting inconsistent results, I investigated the underlying calculation behavior, evaluated alternative methods, validated the corrected classifications, and documented the findings.
+
+This experience demonstrated how technical troubleshooting, statistical analysis, and quality assurance principles can complement one another in industrial analytics and engineering applications.
+
 Moving forward, I intend to continue developing my technical capabilities in industrial automation, equipment reliability, instrumentation, electrical troubleshooting, manufacturing analytics, and continuous improvement.
 
 This project represents an important step in my professional development toward integrating hands-on technical experience with engineering analysis, maintenance optimization, and technical leadership.
+
+## 14. Revision History
+
+| Revision | Description |
+|---|---|
+| 1.0 | Initial professional reflection and lessons learned from the Lean Six Sigma DMAIC capstone. |
+| 1.1 | Added analytical reproducibility findings, numerical precision lessons, corrected methodology validation, and technical revision management competencies. |
+
+Revision 1.1 documents additional professional learning gained during the analytical reproducibility audit.
+
+The revision does not claim actual operational improvements, implemented maintenance changes, or verified financial savings.
 
 ---
 
