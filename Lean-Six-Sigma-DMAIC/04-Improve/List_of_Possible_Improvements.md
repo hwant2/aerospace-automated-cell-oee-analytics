@@ -174,7 +174,8 @@ Proposed activities:
 - Establish standardized downtime category definitions.
 - Review downtime coding requirements.
 - Reconcile reported and categorized downtime.
-- Investigate discrepancies.
+- Investigate remaining discrepancies.
+- Standardize numerical precision and tolerance classification.
 - Establish documentation review procedures.
 - Monitor data completeness and accuracy.
 
@@ -185,16 +186,34 @@ Supporting evidence:
 | Reported downtime | 190,980.6634 min |
 | Categorized downtime | 185,251.7000 min |
 | Net discrepancy | 5,728.9634 min |
-| Records outside reconciliation tolerance | 391 |
+| Net discrepancy percentage | 2.9998% |
+| Records within reconciliation tolerance | 2,958 |
+| Records outside reconciliation tolerance | 42 |
+| Corrected reconciliation compliance | 98.60% |
+| Proposed reconciliation compliance target | 99.00% |
+| Remaining compliance gap | 0.40 percentage points |
+
+The analytical reproducibility audit identified floating-point precision errors at the 0.1-minute reconciliation tolerance boundary.
+
+The corrected methodology rounds record-level differences to eight decimal places before applying the inclusive tolerance threshold.
+
+All 14 corrected reconciliation validation checks passed.
+
+Although reconciliation compliance was corrected from 86.97% to 98.60%, the net downtime discrepancy remains unchanged at 5,728.9634 minutes.
+
+The remaining discrepancies support continued investigation of downtime classification and reporting practices.
 
 Expected benefits:
 
 - Improved data reliability.
 - Improved downtime classification consistency.
+- Improved analytical reproducibility.
 - Improved maintenance prioritization.
 - Improved confidence in performance reporting.
 
 Improved reporting does not necessarily reduce physical equipment downtime directly.
+
+The numerical precision correction represents an improvement in analytical accuracy rather than an operational performance improvement.
 
 ## 4. Weighted Decision Matrix Methodology
 
@@ -250,6 +269,18 @@ The maximum possible weighted score is 5.00.
 Scores represent preliminary engineering judgments developed for the academic capstone.
 
 The scores are not independently validated team assessments, actual implementation cost estimates, or measured improvement outcomes.
+
+#### Reproducibility Audit Consideration
+
+The precision-corrected reconciliation baseline reduced the number of records classified as outside tolerance from 391 to 42.
+
+However, the total net downtime discrepancy remains unchanged at 5,728.9634 minutes.
+
+The original preliminary weighted decision scores were retained to preserve the approved capstone evaluation framework.
+
+Improvement alternative I06 should be reassessed during future implementation planning using the corrected measurement evidence, verified reporting requirements, and actual implementation costs.
+
+The corrected reconciliation results do not independently establish a change in improvement effectiveness or implementation feasibility.
 
 ## 6. Improvement Rankings
 
@@ -464,6 +495,7 @@ These roles represent simulated project responsibilities.
 | Average reported MTTR | 17.3336 min | <= 15.60 min |
 | Average reported MTBF | 198.6275 min | >= 218.49 min |
 | Failure-flagged record proportion | 38.47% | <= 30.77% |
+| Downtime reconciliation compliance | 98.60% | >= 99.00% |
 
 The proposed total downtime reduction is approximately 38,196.13 minutes, equivalent to 636.60 hours, assuming comparable operating exposure.
 
@@ -505,3 +537,16 @@ Standardized condition-based preventive maintenance received the highest prelimi
 The selected strategy integrates mechanical and electrical inspections, standardized troubleshooting, equipment condition monitoring, maintenance scheduling, and improved documentation.
 
 The proposed program provides a structured framework for future authorized implementation, statistical validation, and sustained performance monitoring during the Control phase.
+
+---
+
+## 16. Revision History
+
+| Revision | Description |
+|---|---|
+| 1.0 | Initial improvement alternatives, weighted decision matrix, and proposed implementation framework. |
+| 1.1 | Updated reconciliation evidence, documented numerical precision requirements, and incorporated the corrected reconciliation baseline into proposed performance validation. |
+
+Revision 1.1 retains the original preliminary improvement scores and selected improvement alternative.
+
+The revision reflects improved analytical accuracy rather than verified operational improvements or achieved financial benefits.
