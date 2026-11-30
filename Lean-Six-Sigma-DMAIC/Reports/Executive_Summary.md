@@ -190,16 +190,34 @@ Unequal group sizes and potential confounding require cautious interpretation.
 
 The analysis identified discrepancies between reported and categorized downtime.
 
-| Measurement Indicator | Result |
+A subsequent analytical reproducibility audit identified floating-point representation errors affecting record classification at the 0.1-minute reconciliation tolerance boundary.
+
+| Measurement Indicator | Corrected Result |
 |---|---:|
 | Reported downtime | 190,980.6634 min |
 | Categorized downtime | 185,251.7000 min |
 | Net reconciliation discrepancy | 5,728.9634 min |
 | Net discrepancy percentage | 2.9998% |
-| Records outside reconciliation tolerance | 391 |
-| Baseline reconciliation compliance | 86.97% |
+| Records within reconciliation tolerance | 2,958 |
+| Records outside reconciliation tolerance | 42 |
+| Undercategorized records | 38 |
+| Overcategorized records | 4 |
+| Corrected reconciliation compliance | 98.60% |
+| Proposed reconciliation target | 99.00% |
 
-The findings support improved downtime classification, documentation, and measurement reconciliation.
+The corrected methodology rounds record-level reconciliation differences to eight decimal places before applying the inclusive 0.1-minute tolerance.
+
+An epsilon-adjusted comparison produced identical corrected classifications.
+
+All 14 corrected reconciliation validation checks passed.
+
+The original reconciliation compliance of 86.97% was superseded by the corrected baseline of 98.60%.
+
+The total net downtime discrepancy remains unchanged at 5,728.9634 minutes.
+
+The findings support continued improvement of downtime classification, documentation, and measurement reconciliation.
+
+The correction demonstrates improved analytical accuracy and reproducibility rather than an actual operational performance improvement.
 
 ## 8. Proposed Improvement Alternatives
 
@@ -247,7 +265,7 @@ The weighted evaluation represents preliminary engineering judgment rather than 
 | Average reported MTTR | 17.3336 min | <= 15.60 min |
 | Average reported MTBF | 198.6275 min | >= 218.49 min |
 | Failure-flagged record proportion | 38.47% | <= 30.77% |
-| Downtime reconciliation | 86.97% | >= 99.00% |
+| Downtime reconciliation | 98.60% | >= 99.00% |
 
 The proposed primary improvement objective is a 20% reduction in average unplanned equipment downtime.
 
@@ -286,6 +304,9 @@ Statistical control limits must be established using appropriate chronological m
 | Statistical analysis | Hypothesis testing, regression, and correlation |
 | Root cause investigation | Ishikawa diagram and Five Whys methodology |
 | Data quality management | Dataset validation and downtime reconciliation |
+| Data quality management | Dataset validation, downtime reconciliation, and numerical precision correction |
+| Analytical reproducibility | Independent notebook reproduction, numerical discrepancy investigation, and corrected methodology validation |
+| Analytical quality assurance | Floating-point boundary investigation, classification integrity checks, and reconciliation verification |
 | Engineering decision-making | Weighted improvement selection |
 | Project management | Project charter, scope, responsibilities, and milestones |
 | Continuous improvement | Performance targets and sustainability framework |
@@ -344,7 +365,24 @@ A standardized condition-based preventive maintenance program was selected as th
 
 The project establishes a reproducible analytical foundation and structured improvement framework for future authorized implementation and operational validation.
 
+The analytical reproducibility audit demonstrated the importance of numerical precision, consistent measurement definitions, and transparent documentation.
+
+A floating-point tolerance classification issue was investigated and corrected, producing a validated reconciliation compliance baseline of 98.60%.
+
+All 14 corrected reconciliation validation checks passed while preserving the original reported downtime totals and primary Pareto findings.
+
+This correction demonstrates analytical quality assurance and methodological improvement without claiming operational performance gains.
+
 The completed analytical work demonstrates the ability to translate manufacturing data into evidence-based maintenance recommendations while maintaining appropriate distinctions between statistical findings, engineering hypotheses, proposed targets, and verified operational results.
+
+## 17. Revision History
+
+| Revision | Description |
+|---|---|
+| 1.0 | Initial executive summary of the Lean Six Sigma DMAIC capstone. |
+| 1.1 | Updated reconciliation results, documented numerical precision correction, and expanded demonstrated analytical quality assurance competencies. |
+
+Revision 1.1 preserves the original project objectives, primary statistical findings, selected improvement strategy, and proposed operational performance targets.
 
 ---
 
